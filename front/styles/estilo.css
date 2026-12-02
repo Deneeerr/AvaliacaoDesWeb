@@ -1,0 +1,282 @@
+
+/* Configurações gerais */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Trebuchet MS", Arial, sans-serif;
+    background:
+        radial-gradient(circle at 20% 25%, rgba(255, 248, 224, 0.10) 0 2px, transparent 3px),
+        radial-gradient(circle at 75% 65%, rgba(30, 13, 8, 0.18) 0 3px, transparent 4px),
+        linear-gradient(145deg, #704734 0%, #4b2d21 48%, #352018 100%);
+    background-size: 38px 38px, 46px 46px, cover;
+    color: #3d392f;
+    padding: 24px;
+    min-height: 100vh;
+}
+
+/* Área principal */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* Cabeçalho */
+header {
+    display: grid;
+    grid-template-columns: 72px 1fr;
+    column-gap: 14px;
+    align-items: center;
+    margin-bottom: 24px;
+    padding: 22px 24px;
+    background-color: #355e3b;
+    border-radius: 10px;
+    color: #fff;
+}
+
+header img {
+    grid-row: 1 / 3;
+    width: 72px;
+    height: 72px;
+    border: 3px solid #f7f3e8;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 6px;
+}
+
+header p {
+    color: #eaf2e7;
+    font-size: 15px;
+}
+
+/* Seções e cartões */
+section {
+    background-color: #fff;
+    padding: 25px;
+    margin-bottom: 18px;
+    border: 1px solid #e3decf;
+    border-radius: 9px;
+}
+
+section span {
+    color: #b36b36;
+    font-size: 13px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+section h2 {
+    font-size: 23px;
+    margin-top: 5px;
+    margin-bottom: 18px;
+}
+
+/* Campos do formulário */
+.fields {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.field span {
+    color: #333;
+    font-size: 15px;
+    font-weight: normal;
+}
+
+.field input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #d8d2c2;
+    border-radius: 5px;
+    font-size: 15px;
+    outline: none;
+    transition: 0.2s;
+    background-color: #fffefa;
+}
+
+.field input:focus {
+    border-color: #658268;
+    box-shadow: 0 0 0 3px rgba(101, 130, 104, 0.12);
+}
+
+/* Botões */
+.action {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.action button {
+    padding: 11px 16px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+.primary {
+    background-color: #355e3b;
+    color: white;
+}
+
+.primary:hover {
+    background-color: #284930;
+}
+
+.secodary {
+    background-color: #eee8d8;
+    color: #4d493d;
+}
+
+.secodary:hover {
+    background-color: #e3dcc9;
+}
+
+.danger {
+    background-color: #f4dfd7;
+    color: #9a4d36;
+}
+
+.danger:hover {
+    background-color: #ebcbbf;
+}
+
+/* Mensagem de feedback */
+.feedback {
+    margin-top: 15px;
+    font-size: 14px;
+    color: #444;
+}
+
+/* Lista de produtos */
+#listaProdutos {
+    list-style: none;
+    margin-top: 15px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.produto-card {
+    position: relative;
+    padding: 18px;
+    background: #fffdfa;
+    border: 1px solid #e6dec9;
+    border-left: 4px solid #355e3b;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(53, 94, 59, 0.06);
+    opacity: 0;
+    transform: translateY(12px);
+    animation: surgir-produto 400ms ease-out forwards;
+    transition: transform 180ms ease, box-shadow 180ms ease;
+}
+
+.produto-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px rgba(53, 94, 59, 0.12);
+}
+
+.produto-card h3 {
+    margin: 10px 0 12px;
+    color: #3d392f;
+    font-size: 18px;
+}
+
+.tipo {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.tipo-entrada {
+    background: #dde9dc;
+    color: #355e3b;
+}
+
+.tipo-saida {
+    background: #f2dfd5;
+    color: #9a4d36;
+}
+
+.produto-detalhes {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.produto-detalhes p {
+    margin: 0;
+    color: #716d60;
+    font-size: 13px;
+}
+
+.produto-detalhes strong {
+    display: block;
+    color: #4d493d;
+    margin-bottom: 3px;
+}
+
+.lista-vazia {
+    grid-column: 1 / -1;
+    padding: 28px;
+    border: 1px dashed #d9d0bb;
+    border-radius: 8px;
+    color: #7b7668;
+    text-align: center;
+}
+
+@keyframes surgir-produto {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsividade */
+@media (max-width: 600px) {
+    body {
+        padding: 12px;
+    }
+
+    header h1 {
+        font-size: 25px;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    .fields {
+        grid-template-columns: 1fr;
+    }
+
+    #listaProdutos {
+        grid-template-columns: 1fr;
+    }
+
+    .produto-detalhes {
+        grid-template-columns: 1fr;
+    }
+
+    .action button {
+        flex: 1;
+    }
+}

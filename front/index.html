@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Produtos</title>
+    <link rel="stylesheet" href="styles/estilo.css">
+    <link rel="icon" type="image/png" href="img/cupcake.png">
+</head>
+<body>
+    <main>
+       <header>
+            <img src="img/dona-jura.jpg" alt="Foto da Dona Jora">
+            <h1>Mercadinho da Dona Jora</h1>
+            <p>Cadastre, consulte, atualize e remova produtos em um só lugar.</p>
+       </header>
+
+        <section>
+            <div>
+
+            <span>Dados do produto</span>
+            <h2>Gerenciar cadastro</h2>
+
+            </div>
+
+            <div class="fields">
+                <label class="field">
+                    <span>ID:</span>
+                    <input type="text" id="id" placeholder="Ex: 001" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Nome:</span>
+                    <input type="text" id="nome" placeholder="Ex: Damasco" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Tipo de movimentação:</span>
+                    <input type="text" id="tipo_movimentacao" placeholder="E para entrada ou S para saída" maxlength="1" pattern="[EeSs]" title="Use E para entrada ou S para saída" autocomplete="off">
+                </label>
+                <label class="field">
+                    <span>Quantidade:</span>
+                    <input type="number" id="quantidade" placeholder="Ex: 10" min="1">
+                </label>
+                <label class="field">
+                    <span>Responsável:</span>
+                    <input type="text" id="responsavel" placeholder="Ex: Dona Jora" autocomplete="off">
+                </label>
+
+            </div>
+
+            <div class="action">
+                <button class="primary" type="button" onclick="criar()">Criar produto</button>
+                <button class="secodary" type="button" onclick="buscarTodos()">Buscar todos</button>
+                <button class="secodary" type="button" onclick="alterar()">Alterar</button>
+                <button class="danger" type="button" onclick="deletar()">Deletar</button>
+            </div>
+
+            <p class="feedback" id="resultado"></p>
+        </section>
+
+        <section>
+            <div>
+                <span>CADASTRADOS</span>
+                <h2>Lista de produtos</h2>
+            </div>
+            <ul id="listaProdutos"></ul>
+        </section>
+    </main>
+    <script src="scripts/index.js"></script>
+</body>
+</html>
